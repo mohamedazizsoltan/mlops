@@ -1,0 +1,101 @@
+# Welcome to your prefect.yaml file! You can use this file for
+# storing and managing configuration for deploying your flows.
+# We recommend committing this file to source control along
+# with your flow code.
+
+# Generic metadata about this project
+name: ml_project
+prefect-version: 3.9.5
+
+# build section allows you to manage and build docker images
+build:
+
+# push section allows you to manage if and how this project
+# is uploaded to remote locations
+push:
+
+# pull section allows you to provide instructions for cloning
+# this project in remote locations
+pull:
+- prefect.deployments.steps.set_working_directory:
+    directory: /home/azizz/ml_project
+
+# the deployments section allows you to provide configuration
+# for deploying flows
+deployments:
+- name: iris-deployment
+  version:
+  tags: []
+  concurrency_limit:
+  description:
+  entrypoint: pipeline_prefect.py:all_flow
+  parameters: {}
+  work_pool:
+    name: ml-pool
+    work_queue_name:
+    job_variables: {}
+  schedules:
+  - interval: 3600.0
+    anchor_date: '2026-11-27T14:40:11.493545+00:00'
+    timezone: UTC
+    active: true
+- name: prepare-deployment
+  version:
+  tags: []
+  concurrency_limit:
+  description:
+  entrypoint: pipeline_prefect.py:prepare_flow
+  parameters: {}
+  work_pool:
+    name: ml-pool
+    work_queue_name:
+    job_variables: {}
+  schedules:
+- name: train-deployment
+  version:
+  tags: []
+  concurrency_limit:
+  description:
+  entrypoint: pipeline_prefect.py:train_flow
+  parameters: {}
+  work_pool:
+    name: ml-pool
+    work_queue_name:
+    job_variables: {}
+  schedules:
+  - interval: 3600.0
+    anchor_date: '2026-11-27T14:58:18.107188+00:00'
+    timezone: UTC
+    active: true
+- name: save-deployment
+  version:
+  tags: []
+  concurrency_limit:
+  description:
+  entrypoint: pipeline_prefect.py:save_flow
+  parameters: {}
+  work_pool:
+    name: ml-pool
+    work_queue_name:
+    job_variables: {}
+  schedules:
+  - interval: 3600.0
+    anchor_date: '2026-11-27T14:58:59.910314+00:00'
+    timezone: UTC
+    active: true
+- name: evaluate-deployment
+  version:
+  tags: []
+  concurrency_limit:
+  description:
+  entrypoint: pipeline_prefect.py:evaluate_flow
+  parameters: {}
+  work_pool:
+    name: ml-pool
+    work_queue_name:
+    job_variables: {}
+  schedules:
+  - interval: 3600.0
+    anchor_date: '2026-11-27T14:59:31.866843+00:00'
+    timezone: UTC
+    active: true
